@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/workspace
+    environment:
+      - HF_API_KEY=${HF_API_KEY}
+    command: sh -c "source venv/bin/activate && cd backend && python main.py"
+    working_dir: /workspace
+
+  frontend:
+    image: node:18-slim
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+    working_dir: /app
+    command: python -m http.server 3000

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommender - Semantic Search</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Movie Recommender</h1>
+            <p class="subtitle">Discover movies using semantic search</p>
+        </header>
+
+        <main>
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search for movies (e.g., 'space adventure', 'crime thriller', 'love story')"
+                        class="search-input"
+                    >
+                    <button id="searchBtn" class="search-btn">Search</button>
+                </div>
+
+                <!-- Search Type Toggle -->
+                <div class="search-type">
+                    <label>
+                        <input type="radio" name="searchType" value="search" checked>
+                        Semantic Search
+                    </label>
+                    <label>
+                        <input type="radio" name="searchType" value="recommend">
+                        Similar Movies
+                    </label>
+                </div>
+            </section>
+
+            <!-- Status Message -->
+            <div id="statusMessage" class="status-message" style="display: none;"></div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Searching...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <h2 id="resultsTitle">Search Results</h2>
+                <div id="resultsList" class="results-list">
+                    <!-- Results will be inserted here -->
+                </div>
+            </section>
+
+            <!-- Database Info -->
+            <section class="info-section">
+                <div id="dbInfo" class="db-info">Loading database info...</div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with FastAPI, Chroma, and Hugging Face</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
